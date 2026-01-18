@@ -1,0 +1,55 @@
+DATA DESCRIPTION
+================
+
+Filename: moby-dick.txt
+Title: Moby Dick; or, The Whale
+Author: Herman Melville
+Publication Year: 1851
+
+Source:
+-------
+Project Gutenberg (https://www.gutenberg.org/ebooks/2701)
+Downloaded: January 2026
+Format: Plain Text UTF-8
+License: Public Domain
+
+Description:
+-----------
+Moby Dick is a classic American novel that tells the story of Captain Ahab's 
+obsessive quest to hunt the white whale, Moby Dick. The novel is known for 
+its rich maritime vocabulary, detailed descriptions of whaling operations, 
+and philosophical depth.
+
+Statistics:
+----------
+- Total characters (raw): ~1,215,000
+- Total tokens (raw): ~259,381
+- Total tokens (after normalization): ~110,535
+- Unique tokens (types after normalization): ~20,172
+- Language: English (19th century American)
+
+Content Notes:
+-------------
+- The file includes Project Gutenberg header and footer metadata
+- The text contains technical whaling terminology
+- Written in 19th-century English with some archaic language
+- Includes character names, place names, and nautical terms
+
+Why This Text:
+-------------
+This text was selected because:
+1. It exceeds the 50,000 token requirement
+2. It contains rich, diverse vocabulary suitable for NLP analysis
+3. It's publicly available and in the public domain
+4. It demonstrates clear thematic content (whaling, maritime life)
+5. It's a well-known literary work with established cultural significance
+
+Text Preprocessing Applied:
+--------------------------
+- Removed Project Gutenberg metadata (header/footer)
+- Applied tokenization using NLTK word_tokenize
+- Lowercase conversion
+- Lemmatization (reducing words to base forms)
+- Stopword removal
+- Punctuation and number removal
+- Minimum token length filter (2 characters)
