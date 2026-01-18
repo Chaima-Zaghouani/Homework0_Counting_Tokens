@@ -1,6 +1,4 @@
 # Code Documentation
-Main notebook is in this folder.
-# Code Documentation
 
 ## File
 - `HW0_Counting_Tokens.ipynb` - Main Jupyter notebook containing all code
