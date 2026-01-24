@@ -29,7 +29,6 @@ Homework0_Counting_Tokens/
 ---
 
 ## Quick Links
-
 - 📊 **[Full Report](REPORT.md)** - Complete analysis with findings
 - 💻 **[Code](Code/)** - Jupyter notebook and documentation
 - 📁 **[Data](Data/)** - Input files and descriptions
@@ -40,20 +39,19 @@ Homework0_Counting_Tokens/
 ## Project Summary
 
 ### Task
-Build a text normalization tool that:
-- Reads plain text files
-- Applies customizable preprocessing
-- Counts and sorts token frequencies
-- Visualizes results
+The assignment had four main steps:
+- Download a text file containing natural language
+- Normalize the text and count tokens to create a sorted list
+- Visualize the token frequency counts
+- Describe the findings and patterns observed
 
 ### Key Results
 - **Text**: Moby Dick (259,381 raw tokens)
 - **After normalization**: 108,638 tokens
 - **Unique types**: 18,004
-- **Most common**: "whale" (1,335 times)
+- **Most common token**: "whale" (1,335 occurrences)
 
 ### Visualization
-
 ![Token Frequency Distribution](Results/token_frequency_plot.png)
 
 *Log-log plot showing Zipf's Law: word frequency is inversely proportional to rank*
@@ -62,7 +60,7 @@ Build a text normalization tool that:
 
 ## How to Run
 
-### Google Colab (Easiest)
+### Google Colab (Recommended)
 1. Download `Code/HW0_Counting_Tokens.ipynb`
 2. Open in [Google Colab](https://colab.research.google.com/)
 3. Upload `Data/moby-dick.txt` when prompted
@@ -97,7 +95,6 @@ jupyter notebook Code/HW0_Counting_Tokens.ipynb
 ---
 
 ## Documentation
-
 - **[REPORT.md](REPORT.md)** - Full project report (methodology, results, discussion)
 - **[Code/README.md](Code/README.md)** - Code documentation and usage
 - **[Data/data_description.txt](Data/data_description.txt)** - Data source info
