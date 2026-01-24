@@ -101,8 +101,3 @@ jupyter notebook Code/HW0_Counting_Tokens.ipynb
 ## Contact
 Chaima Zaghouani  
 GitHub: [@Chaima-Zaghouani](https://github.com/Chaima-Zaghouani)
-
----
-
-**Course**: NLP Winter 2026  
-**Assignment**: Homework 0 - Counting Tokens
