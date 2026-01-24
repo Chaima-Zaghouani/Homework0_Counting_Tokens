@@ -199,9 +199,7 @@ By contrast, "whale" (my most common content word) appears 1,338 times - only ab
 
 **Key Insight**: Stopwords appear constantly but carry little semantic meaning. Content words (nouns, verbs, adjectives) appear less frequently but carry the actual information that distinguishes one text from another. This is why stopword removal is valuable for NLP tasks like topic modeling or document classification - you remove a lot of data but keep the meaningful content.
 
----
-
-## 3. What I Learned
+#### What I Learned
 
 This assignment taught me several practical lessons that went beyond just the technical requirements:
 
@@ -216,3 +214,33 @@ This assignment taught me several practical lessons that went beyond just the te
 **Language has mathematical structure.** Seeing Zipf's Law emerge so clearly from real text was surprising. This isn't just a theoretical concept - it's a fundamental property of how language works. Understanding these patterns seems essential for effective NLP.
 
 If I had more time, I would explore comparing different types of texts (scientific papers vs. novels, modern vs. classic literature) to see how their frequency distributions differ. I'd also improve my cleaning function to catch more metadata and experiment with more sophisticated normalization techniques.
+
+---
+
+## 3. Deliverables
+
+This project submission includes:
+
+1. **Code**: Complete implementation in Jupyter notebook format
+   - Location: `Code/HW0_Counting_Tokens.ipynb`
+   - Documentation: `Code/README.md`
+
+2. **Report**: This document (REPORT.md) containing:
+   - Data description and source
+   - Methodology and implementation details
+   - Sample output with visualizations
+   - Findings and analysis
+   - Learning reflections
+
+3. **Data**: Input text file and description
+   - Location: `Data/moby-dick.txt`
+   - Description: `Data/data_description.txt`
+
+4. **Results**: Visualization outputs
+   - Location: `Results/token_frequency_plot.png`
+
+**GitHub Repository**: [https://github.com/Chaima-Zaghouani/Homework0_Counting_Tokens](https://github.com/Chaima-Zaghouani/Homework0_Counting_Tokens)
+
+All materials are organized in a clear directory structure for easy navigation and reproducibility.
+
+
