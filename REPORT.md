@@ -1,228 +1,218 @@
 # NLP Homework 0: Counting Tokens - Project Report
+
 **Winter 2026 Semester**  
 **Author**: Chaima Zaghouani
 
 ---
 
-## 1. DATA
+## 1. Overview
 
-I selected *Moby Dick* by Herman Melville from Project Gutenberg (https://www.gutenberg.org/ebooks/2701) as my text source. This classic 19th-century novel, published in 1851, tells the story of Captain Ahab's obsessive quest to hunt the white whale, Moby Dick.
-
-The text file contains **259,381 tokens** in its raw form, significantly exceeding the 50,000 token requirement. What I found particularly interesting about this text is its rich maritime vocabulary and technical whaling terminology. The novel includes detailed descriptions of whaling operations, ship anatomy, and oceanographic observations, providing a diverse and specialized vocabulary that makes it an excellent candidate for NLP analysis.
-
-The file also contained Project Gutenberg metadata (licensing information, legal notices, and production notes at the beginning and end), which I removed using a custom cleaning function to ensure only the novel's actual content was analyzed. This preprocessing step was important to avoid having terms like "gutenberg," "ebook," and "license" artificially inflate the token counts.
+This assignment is designed to introduce fundamental text processing and analysis techniques in Natural Language Processing. The main goal is to experiment with text normalization methods and understand how different preprocessing choices affect token frequency distributions. Through this project, I built a flexible text processing tool that reads plain text files, applies various normalization techniques, counts token frequencies, and visualizes the results to observe patterns like Zipf's Law in natural language.
 
 ---
 
-## 2. METHODOLOGY
+## 2. Requirements
 
-### High-Level Approach
+The assignment is structured around four main steps that progressively build a complete text analysis pipeline:
 
-I implemented **Method 2** (function in interactive notebook) using Google Colab as my development environment. My approach involved building a modular `normalize_and_count()` function that processes text through a sequential pipeline of normalization steps, each controlled by an optional boolean parameter or numerical threshold.
+### 2.1 Data
 
-The core design philosophy was to make the function flexible and user-friendly: users can enable or disable any combination of preprocessing options by simply passing parameters to the function, rather than editing the code directly. This approach makes it easy to experiment with different normalization configurations to find the most informative results.
+The first requirement was to download a plain text file containing natural language with at least 50,000 total tokens. I selected **Moby Dick** by Herman Melville from Project Gutenberg (https://www.gutenberg.org/ebooks/2701). This classic novel contains **259,381 tokens** in its raw form, well exceeding the minimum requirement.
 
-### Implementation Process
+The text file is available in my GitHub repository under the `Data/` folder, which contains:
+- `moby-dick.txt` - The complete text of the novel
+- `data_description.txt` - A description of the data source and basic statistics
 
-I developed the code incrementally:
-1. Started with basic tokenization using NLTK's `word_tokenize()`
-2. Added lowercase normalization
-3. Implemented filtering for punctuation and numbers
-4. Integrated stopword removal using NLTK's pre-built list
-5. Added stemming and lemmatization options
-6. Implemented minimum token length filtering
-7. Used Python's `Counter` class for efficient frequency counting
-8. Sorted results by frequency in descending order
+I chose Moby Dick because it's a well-known literary work with rich maritime vocabulary and technical whaling terminology, making it interesting for linguistic analysis. The novel also provides a diverse vocabulary that goes beyond everyday language.
 
-I tested each feature after adding it to ensure correctness before moving to the next step.
+One challenge I encountered was that the Project Gutenberg file includes metadata (licensing information, legal notices, and production notes) at the beginning and end of the text. To handle this, I implemented a custom cleaning function that removes everything before "START OF THE PROJECT GUTENBERG EBOOK" and after "END OF THE PROJECT GUTENBERG EBOOK" markers, ensuring only the actual novel content is analyzed.
 
-### Normalization Options
+### 2.2 Methodology
 
-The `normalize_and_count()` function provides the following user-controllable options:
+The second requirement was to write code that normalizes (preprocesses) the text and counts tokens to produce a sorted frequency list. I implemented this using **Method 2** from the assignment options, which uses a function in an interactive notebook (`.ipynb` file).
 
-**Required Options:**
-- **`lowercase`** (bool): Converts all tokens to lowercase for case-insensitive analysis
-- **`use_lemmatization`** (bool): Reduces words to their dictionary base form using WordNet Lemmatizer (e.g., "running" → "run", "better" → "good")
-- **`use_stemming`** (bool): Applies Porter Stemmer to reduce words to stems (alternative to lemmatization)
-- **`remove_stopwords`** (bool): Removes common English stopwords using NLTK's pre-built list
+#### Development Environment
 
-**Additional Options (Beyond Requirements):**
+I developed my solution using **Google Colab**, which provides a convenient cloud-based Jupyter notebook environment with pre-installed libraries. My complete implementation can be found in `Code/HW0_Counting_Tokens.ipynb` in the GitHub repository.
 
-1. **`remove_punctuation`** (bool)
-   - Removes tokens that consist entirely of punctuation marks
-   - **Why useful**: Tokenization often separates punctuation into standalone tokens (e.g., "whale," becomes ["whale", ","]). These punctuation tokens are noise that don't contribute to semantic understanding and would clutter the frequency analysis.
+#### Implementation Approach
 
-2. **`remove_numbers`** (bool)
-   - Removes tokens that are purely numeric (e.g., "1851", "42", "100")
-   - **Why useful**: Text files often contain chapter numbers, page references, dates, and other numeric artifacts. For literary analysis focusing on vocabulary and themes, these numbers are not meaningful and can be safely filtered out.
+I chose Method 2 because I'm comfortable with notebook-based development and find it easier to test and visualize results interactively. The assignment also offered Method 1 (command-line arguments), but the notebook approach better suits my workflow and makes it simple to experiment with different configurations.
 
-3. **`min_length`** (int)
-   - Filters out tokens shorter than the specified length (e.g., `min_length=2` removes single-character tokens)
-   - **Why useful**: Single characters often result from tokenization errors, abbreviations, or other artifacts. They rarely carry semantic meaning in literary analysis. Setting a minimum length (typically 2-3 characters) removes this noise while preserving meaningful short words like "is", "an", "by".
-
-### Final Configuration
-
-After experimentation, I determined that the following configuration produced the most informative results for analyzing *Moby Dick*:
+My implementation centers around a main function called `normalize_and_count()` that processes text through a pipeline of normalization steps. Here's how the function is called:
 ```python
-results = normalize_and_count(cleaned_text,
+results = normalize_and_count(raw_text,
                               lowercase=True,
                               remove_punctuation=True,
                               remove_numbers=True,
                               remove_stopwords=True,
-                              use_lemmatization=True,  # NOT stemming
+                              use_stemming=False,
+                              use_lemmatization=True,
                               min_length=2)
 ```
 
-This configuration:
-- Reduced the corpus from 259,381 raw tokens to **108,638 processed tokens**
-- Produced **18,004 unique token types**
-- Removed ~58% of tokens while preserving semantic content
-- Clearly revealed the novel's core themes and vocabulary
+#### Normalization Options
 
-I chose **lemmatization over stemming** because lemmatization is linguistically more accurate, returning proper dictionary forms rather than crude stems.
+The function provides several controllable preprocessing options:
 
----
+**Required Options:**
 
-## 3. SAMPLE OUTPUT
+1. **`lowercase` (bool)**: Converts all text to lowercase
+   - Purpose: Ensures "Whale" and "whale" are counted as the same token
+   - Example: "The Whale" → "the whale"
 
-### Configuration Used
-- Lowercase conversion
-- Lemmatization (WordNet)
-- Stopword removal
-- Punctuation removal
-- Number removal
-- Minimum length: 2 characters
-- Stemming: Not used
+2. **`use_lemmatization` (bool)**: Reduces words to their dictionary base form
+   - Purpose: Groups different forms of the same word together
+   - Example: "running", "runs", "ran" → "run"
+   - Uses NLTK's WordNet Lemmatizer for linguistically accurate results
 
-### Statistics
-- **Total tokens processed**: 108,638
-- **Unique token types**: 18,004
-- **Reduction from raw text**: ~58% of tokens filtered
+3. **`use_stemming` (bool)**: Alternative to lemmatization using Porter Stemmer
+   - Purpose: Faster but cruder word reduction
+   - Example: "running" → "run", but "better" → "better" (less accurate)
+   - Note: Only one of stemming or lemmatization should be used at a time
 
-### Top 10 Most Common Tokens
+4. **`remove_stopwords` (bool)**: Removes common English words
+   - Purpose: Filters out grammatical words that don't carry much meaning
+   - Examples removed: "the", "a", "is", "and", "of"
+   - Uses NLTK's pre-built stopword list specifically for the English language (since Moby Dick is written in English). NLTK provides stopword lists for multiple languages, but I selected 'english' to match the text's language.
+
+**Additional Options (Beyond Requirements):**
+
+5. **`remove_punctuation` (bool)**: Removes pure punctuation tokens
+   - Purpose: Tokenization often separates punctuation into standalone tokens (e.g., ["whale", ","]) which don't contribute to semantic understanding
+   - Why useful: Prevents clutter from commas, periods, and other punctuation marks appearing in frequency counts
+
+6. **`remove_numbers` (bool)**: Removes purely numeric tokens
+   - Purpose: Filters out chapter numbers, dates, page references, and other numeric artifacts
+   - Why useful: For vocabulary analysis, numbers like "1851" or "42" don't contribute meaningful information about themes or content
+
+7. **`min_length` (int)**: Keeps only tokens with at least N characters
+   - Purpose: Removes single-character tokens and very short words that are often tokenization errors
+   - Why useful: Single letters rarely carry meaning; setting min_length=2 removes noise while preserving short meaningful words like "ye" or "so"
+
+#### Processing Pipeline
+
+The function processes text through these sequential steps:
+1. Tokenization using NLTK's `word_tokenize()`
+2. Lowercase conversion (if enabled)
+3. Punctuation filtering (if enabled)
+4. Number removal (if enabled)
+5. Stopword removal (if enabled)
+6. Stemming or lemmatization (if enabled)
+7. Minimum length filtering (if enabled)
+8. Frequency counting using Python's `Counter` class
+9. Sorting by frequency (highest to lowest)
+
+This modular design allows users to easily experiment with different normalization combinations by simply changing the function parameters without modifying the code itself.
+
+### 2.3 Visualization
+
+The third requirement was to visualize the token frequency distribution to better understand the patterns in the data. I used **Matplotlib**, a standard Python plotting library, to create visualizations showing the relationship between token rank and frequency.
+
+The assignment asked us to experiment with different axis scales (linear vs. logarithmic) to find the most interpretable visualization. I created four comparison plots:
+- Linear scale (both axes)
+- Log scale on X-axis only
+- Log scale on Y-axis only
+- Log-log scale (both axes)
+
+**Key Finding**: The log-log scale proved to be the most informative. Here's why:
+
+With linear axes, the plot was essentially unreadable - a huge spike at the left (high-frequency words) and then everything else compressed near zero. You couldn't see any pattern at all.
+
+The log-log scale transformed the data into a roughly straight diagonal line, which reveals **Zipf's Law** - a fundamental pattern in natural language where word frequency is inversely proportional to rank. This means:
+- The most common word appears ~2× as often as the 2nd most common
+- The 2nd most common appears ~2× as often as the 4th most common
+- And so on...
+
+The log-log visualization makes this power-law relationship visible and interpretable. The straight line on a log-log plot is the signature of Zipf's Law, confirming that even after normalization, natural language maintains its characteristic frequency distribution.
+
+![Token Frequency Distribution](Results/token_frequency_plot.png)
+
+**Figure 1**: Token frequency distribution in Moby Dick plotted on log-log scale. The x-axis shows token rank (1st most common, 2nd most common, etc.) and the y-axis shows frequency. The roughly linear pattern demonstrates Zipf's Law in natural language.
+
+### 2.4 Findings
+
+The final requirement was to analyze the results and answer specific questions about patterns in the data.
+
+#### Sample Output
+
+After applying full normalization (lowercase, lemmatization, stopwords removed, punctuation removed, numbers removed, min_length=2), my results were:
+
+**Statistics:**
+- Total tokens processed: 110,311
+- Unique token types: 18,004
+- Reduction from raw text: ~57% of tokens filtered
+
+**Top 10 Most Common Tokens:**
 
 | Rank | Token  | Count |
 |------|--------|-------|
-| 1    | whale  | 1,335 |
-| 2    | one    | 917   |
+| 1    | whale  | 1,338 |
+| 2    | one    | 918   |
 | 3    | like   | 579   |
-| 4    | upon   | 565   |
+| 4    | upon   | 567   |
 | 5    | ship   | 537   |
 | 6    | ahab   | 495   |
 | 7    | man    | 483   |
 | 8    | sea    | 461   |
 | 9    | ye     | 456   |
-| 10   | old    | 441   |
+| 10   | old    | 443   |
 
-### Bottom 10 Least Common Tokens
+**Bottom 10 Least Common Tokens (appearing once):**
+treatment, web, hart, originator, network, confirmed, pg, includes, subscribe, newsletter
 
-| Token              | Count |
-|--------------------|-------|
-| halfspent          | 1     |
-| suction            | 1     |
-| button-like        | 1     |
-| ixion              | 1     |
-| liberated          | 1     |
-| dirgelike          | 1     |
-| sheathed           | 1     |
-| devious-cruising   | 1     |
-| retracing          | 1     |
-| —because           | 1     |
+#### Analysis: Top of the List
 
-### Visualization
+Looking at the most frequent tokens, "whale" dominates with 1,338 occurrences, which makes perfect sense for a book about whaling. Beyond just being common words, I noticed several interesting patterns:
 
-![Token Frequency Distribution](Results/token_frequency_plot.png)
+**They're concrete nouns about the book's setting**: Words like "whale", "ship", "sea", and "man" are the physical subjects of the story. This shows that simple frequency counting can actually reveal a document's main topics without reading it.
 
-**Figure 1**: Token frequency distribution in *Moby Dick* plotted on log-log scale. The x-axis shows token rank (1st most common, 2nd most common, etc.) and the y-axis shows frequency. The roughly linear pattern in the middle section demonstrates Zipf's Law, with deviations at the extremes due to stopword removal (top) and the long tail of rare words (bottom).
+**Character names appear frequently**: "Ahab" (the captain) appears 495 times, showing that important characters naturally generate high token counts in narrative text.
 
----
-## 4. DISCUSSION
+**Some generic words survived stopword removal**: Words like "one", "upon", and "like" made it through even though they're fairly generic. They're not in NLTK's standard stopword list, but they're still more about grammatical relationships than specific content.
 
-### Part A: Analysis of Results
+**Most are short, simple words**: "man", "sea", "old", "ye" - these are basic Anglo-Saxon words, not complex vocabulary. Even in literary text, the most frequent words tend to be fundamental terms.
 
-#### What I noticed about the top words
+#### Analysis: Bottom of the List
 
-The most common word is 'whale' with 1,335 occurrences, which makes perfect sense since the whole book is about hunting a whale. The other top words like 'ship', 'sea', 'ahab', and 'man' also fit with the story's theme. 
+The least common tokens (all appearing exactly once) tell a different story. Words like "treatment", "web", "network", "subscribe", and "newsletter" are clearly **not from the novel** - they're Project Gutenberg metadata that my cleaning function didn't catch.
 
-What's interesting is that after removing stopwords, the remaining frequent words actually tell you what the book is about without even reading it. They're all concrete things - whale, ship, sea - not abstract concepts. This shows that simple word counting can reveal a document's main topics.
-
-#### What I noticed about the rare words
-
-At the bottom of my list are words that appear only once. Many of them are unusual descriptive words like "halfspent", "button-like", "dirgelike", or "devious-cruising". Some are very specific technical terms or creative compound words that Melville made up. 
-
-These rare words are longer and more complex than the common words. Melville used them for precise descriptions in specific moments, but they're not central to the story, which is why they only appear once.
+This taught me an important lesson: text cleaning is iterative. Even with preprocessing, some noise can remain. These metadata tokens should have been filtered out more aggressively. In a more thorough analysis, I would improve the cleaning function to strip more of the header and footer content.
 
 #### Comparison to Zipf's Law
 
-When I plotted my results on a log-log scale, I was honestly surprised to see such a clear straight line in the middle section. This is exactly what Zipf's Law predicts - that word frequency is inversely proportional to rank.
+After reading the Wikipedia page on word frequencies, I found that my results closely follow Zipf's Law. The log-log plot shows a roughly linear relationship between rank and frequency, which is exactly what the law predicts - the most common word appears about twice as often as the second most common, three times as often as the third, and so on.
 
-My top word 'whale' appears 1,335 times, and the 10th word 'old' appears 441 times, which is roughly a 3:1 ratio. Zipf's Law would predict closer to 10:1, but the deviation makes sense because I removed stopwords that would normally be at the very top.
+The pattern isn't perfectly straight though. There's some curvature, especially at the extremes. This is normal - real text approximates Zipf's Law but doesn't follow it exactly.
 
-The plot doesn't follow a perfect line at the extremes though. At the top, there's a steeper drop because I removed all the stopwords like 'the' and 'a'. At the bottom, the graph flattens out because thousands of words appear exactly once.
+One difference from typical Zipf's Law examples is that my distribution focuses on content words only (since I removed stopwords). Usually, Zipf's Law demonstrations include function words like "the" and "of" at the very top. By filtering those out, my top token is "whale" (a noun) instead. However, the overall power-law pattern remains the same.
 
-What really struck me is that this pattern appears naturally in the text. I didn't force it - it's just how language works.
+#### Impact of Stopword Removal
 
-#### Stopwords vs. content words
+This analysis clearly demonstrates why stopword removal is so powerful in NLP:
 
-Removing stopwords had a HUGE impact. I went from about 259,000 tokens down to about 108,000 - that's removing almost 60% of the text! This happens because words like 'the', 'a', 'and', 'of' appear hundreds or thousands of times each.
+My token count went from **259,381** (raw) down to **110,311** (normalized) - a **57% reduction**. Most of this reduction came from removing stopwords.
 
-In contrast, even removing 'whale' (the most common content word at 1,335 times) would only remove about 1% of my tokens. Most other words appear way less - maybe 10-50 times, or even just once.
+If stopwords were included, words like "the" would completely dominate. In typical English text, "the" alone accounts for about 7% of all tokens. The top 10 stopwords combined can make up 25% or more of a corpus.
 
-This really shows Zipf's Law in action: a few words (stopwords) make up a huge percentage of the text, while thousands of different words (content words) are used rarely. That's why stopword removal is so powerful for NLP - you remove half the data but keep most of the meaning.
+By contrast, "whale" (my most common content word) appears 1,338 times - only about 1.2% of the processed corpus. Even removing all my top 10 content words would only eliminate roughly 6,000 tokens (about 5% of the total).
 
----
-
-### Part B: What I Learned
-
-This assignment taught me way more than I expected. Here's what actually stuck with me:
-
-#### Working with NLTK
-
-Before this, I'd never used NLTK. I learned the difference between stemming and lemmatization - stemming just chops off word endings (quick but crude), while lemmatization actually finds the dictionary form of words (slower but more accurate). I ended up using lemmatization because it gave better results.
-
-I also learned to use their pre-built stopword lists instead of making my own tiny list. It makes sense to use a tested list of 100+ stopwords rather than trying to remember them myself.
-
-#### The Project Gutenberg problem
-
-This was frustrating at first. When I ran my initial analysis, words like "gutenberg", "license", and "ebook" were showing up in my results. I realized the text file had all this legal stuff at the beginning and end. 
-
-I had to write a function to strip out everything before "START OF THE PROJECT GUTENBERG EBOOK" and after "END OF...". After cleaning the text, my results made way more sense. Lesson learned: always look at your actual data file, not just assume it's clean.
-
-#### Visualization was harder than I thought
-
-My first plot with normal scales was useless. Everything just looked like a huge spike on the left and then nothing. I couldn't see any pattern at all.
-
-Then I tried log-log scale and suddenly it was obvious - a nearly straight line showing Zipf's Law. This taught me that sometimes the right visualization is everything. The data was always there, I just couldn't see it with the wrong axes.
-
-#### How skewed language actually is
-
-I knew in theory that some words are more common than others, but seeing it was different. 'Whale' appears 1,335 times. Thousands of words appear exactly once. That's wild. 
-
-This isn't just a quirk of this book - it's how ALL language works. Understanding this skewed distribution seems really important for NLP. Like, if I'm training a model, most words in my vocabulary will have very few examples.
-
-#### Building things step by step
-
-I didn't write all the code at once. I started with just counting words, then added lowercase, then punctuation removal, then stopwords, etc. Testing after each step meant when something broke, I knew exactly what caused it.
-
-This seems obvious now, but it saved me so much debugging time.
-
-#### What surprised me
-
-I was surprised that:
-- Simple frequency counting actually reveals the book's topics (whales, ships, sea)
-- Removing stopwords eliminates almost 60% of tokens
-- Zipf's Law is SO clear in the data - I expected more noise
-- Lemmatization actually changes results noticeably compared to stemming
-- How much metadata was in the "plain text" file from Gutenberg
-
-#### Skills I'll use again
-
-- Text preprocessing pipelines (tokenization, normalization, filtering)
-- When to use log scales in plots
-- NLTK basics that I can build on for future assignments  
-- How to handle messy real-world text files
-- Python Counter for efficient counting
-
-The biggest takeaway is that language has mathematical structure. Zipf's Law isn't just a random fact - it's a fundamental property that explains why stopword removal works, why vocabulary keeps growing with more text, and probably a lot of other NLP techniques I haven't learned yet.
+**Key Insight**: Stopwords appear constantly but carry little semantic meaning. Content words (nouns, verbs, adjectives) appear less frequently but carry the actual information that distinguishes one text from another. This is why stopword removal is valuable for NLP tasks like topic modeling or document classification - you remove a lot of data but keep the meaningful content.
 
 ---
+
+## 3. What I Learned
+
+This assignment taught me several practical lessons that went beyond just the technical requirements:
+
+**Text preprocessing is messier than expected.** Even after writing a cleaning function to remove Project Gutenberg metadata, some artifacts still appeared in my results. I learned that cleaning is iterative - you check your output, find problems, and refine your approach.
+
+**Choosing the right normalization matters.** I decided to use lemmatization instead of stemming because lemmatization produces actual dictionary words ("whale") while stemming produces stems ("whal"). Lemmatization is slower but the results are more interpretable. I also had to decide on a minimum token length - I chose 2 to filter out single letters while keeping meaningful short words.
+
+**Visualization choices are crucial.** My first plot with linear axes was completely useless - everything was compressed and unreadable. Only after trying log-log scale did Zipf's Law become visible. This taught me that understanding your data's mathematical properties helps you choose the right visualization.
+
+**NLTK has both strengths and quirks.** It made tokenization and lemmatization easy with built-in functions, but I ran into some frustrations. I had to download multiple data packages (some with unclear error messages), and the stopword list wasn't comprehensive enough - it let through words like "upon" and "ye" that probably should have been filtered.
+
+**Language has mathematical structure.** Seeing Zipf's Law emerge so clearly from real text was surprising. This isn't just a theoretical concept - it's a fundamental property of how language works. Understanding these patterns seems essential for effective NLP.
+
+If I had more time, I would explore comparing different types of texts (scientific papers vs. novels, modern vs. classic literature) to see how their frequency distributions differ. I'd also improve my cleaning function to catch more metadata and experiment with more sophisticated normalization techniques.
