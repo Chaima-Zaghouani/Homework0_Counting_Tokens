@@ -124,5 +124,5 @@ I used moby-dick.txt from Project Gutenberg which has about 260,000 tokens, so w
 - I wrote all the code myself but used NLTK documentation when I wasn't sure how something worked
 
 ## Author
-[Your Name]  
+[Chaima Zaghouani]  
 Winter 2026
