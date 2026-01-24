@@ -1,9 +1,6 @@
 # Homework 0: Counting Tokens
 **NLP - Winter 2026 Semester**
 
-## Author
-Chaima Zaghouani
-
 ---
 
 ## Overview
