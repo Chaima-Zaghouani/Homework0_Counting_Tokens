@@ -1,127 +1,66 @@
-# Code Documentation
+# NLP Homework 0: Token Counting
 
-## File
-- `HW0_Counting_Tokens.ipynb` - Main Jupyter notebook containing all code
+## What This Does
 
----
+This is my implementation for the first NLP assignment. It takes a text file, cleans it up using different normalization methods, counts how often each word appears, and makes some plots to visualize the results.
 
-## Implementation Notes
+I used Moby Dick from Project Gutenberg as my text source.
 
-This project was developed using **Google Colab** as the primary development environment following **Method 2** (function in interactive notebook).
-
-### Libraries and Tools Used
-
-**Core NLP Library:**
-- **NLTK (Natural Language Toolkit)** - All text processing:
-  - `word_tokenize()` - Tokenization
-  - `PorterStemmer()` - Stemming (available but not used in final analysis)
-  - `WordNetLemmatizer()` - Lemmatization (used in final analysis)
-  - `stopwords.words('english')` - Pre-built English stopword list
-
-**Data Processing:**
-- **collections.Counter** - Efficient frequency counting
-- **string.punctuation** - Built-in punctuation character set
-- **re** (regular expressions) - Text cleaning
-
-**Visualization:**
-- **Matplotlib** - All plots and figures
-  - Log-scale plotting for Zipf's Law
-  - Subplots for comparing visualization options
-
-**Development:**
-- **Google Colab** - Interactive notebook environment
-- **NumPy** - Numerical operations support
-
-### Why These Libraries?
-
-- **NLTK**: Industry-standard NLP library - used existing implementations rather than writing custom stemmer/lemmatizer
-- **Pre-built stopword list**: Used NLTK's comprehensive English stopword list (not a custom 3-5 word list)
-- **Counter**: Built-in Python class for efficient token counting
-- **Matplotlib**: Standard plotting library for publication-quality figures
-
----
-
-## Setup Instructions
-
-### Requirements
-- Python 3.7+
-- Required libraries: `nltk`, `matplotlib`, `numpy`
-
-### Running in Google Colab (Recommended)
-1. Download `HW0_Counting_Tokens.ipynb` from this folder
-2. Go to [Google Colab](https://colab.research.google.com/)
-3. Upload the notebook: **File → Upload notebook**
-4. Run cells in order:
-   - **Cell 1.1**: Install dependencies
-   - **Cell 1.2**: Upload `moby-dick.txt` when prompted (exists under folder Data in the github)
-   - **Cell 1.3**: Define and test the normalization function
-   - **Cell 1.4**: Generate visualizations
-5. Or run all at once: **Runtime → Run all**
-
-### Running Locally
-```bash
-# Install dependencies
-pip install nltk matplotlib numpy
-
-# Download NLTK data (run in Python)
-import nltk
-nltk.download('punkt')
-nltk.download('punkt_tab')
-nltk.download('stopwords')
-nltk.download('wordnet')
-nltk.download('omw-1.4')
-
-# Open notebook
-jupyter notebook HW0_Counting_Tokens.ipynb
+## Files
+```
+Code/
+├── README.md
+└── HW0_Counting_Tokens.ipynb
 ```
 
----
+The notebook has all my code organized into sections for the different parts of the assignment.
 
-## Notebook Structure
+## Setup
 
-### 1.1 Setup / Installs
-- Installs NLTK library
-- Downloads required NLTK data packages
-- Imports all necessary libraries
+You'll need Python 3.7+ and these libraries:
+- nltk
+- matplotlib  
+- numpy
 
-### 1.2 Text File
-- Uploads plain text file (moby-dick.txt)
-- Verifies file loaded correctly
-- Counts total tokens
-- Confirms meets 50,000+ token requirement
+If you're using Google Colab (which I recommend), just run the first cell and it'll install everything. 
 
-### 1.3 Normalize and Count
+The notebook also downloads some NLTK data files automatically:
+- punkt (for splitting text into words)
+- stopwords (list of common words like "the", "a", etc)
+- wordnet (for lemmatization)
+- omw-1.4 (needed to make lemmatization work)
 
-#### Function: `normalize_and_count()`
+## Running the Code
 
-Main function that normalizes text and counts token frequencies.
+### In Google Colab
+1. Open the notebook in Colab
+2. Run the cells in order from top to bottom
+3. When you get to the upload cell, upload your text file (I used moby-dick.txt)
+4. Keep running the rest of the cells
+5. You'll see the token counts printed out and some plots at the end
 
-**Parameters:**
-- `text` (str): Raw text to process
-- `lowercase` (bool): Convert all tokens to lowercase
-- `remove_punctuation` (bool): Remove punctuation-only tokens **(ADDITIONAL OPTION 1)**
-- `remove_numbers` (bool): Remove numeric-only tokens **(ADDITIONAL OPTION 2)**
-- `remove_stopwords` (bool): Remove common English stopwords
-- `use_stemming` (bool): Apply Porter Stemmer
-- `use_lemmatization` (bool): Apply lemmatization
-- `min_length` (int): Minimum token length (0 = keep all) **(ADDITIONAL OPTION 3)**
+### Running Locally
+If you want to run this on your own machine:
+1. Install the libraries listed above
+2. Put your text file in the same folder as the notebook
+3. In the file loading section, you'll need to comment out the upload part and just use the filename directly
+4. Run all the cells
 
-**Returns:**
-- List of tuples: `[(token, count), ...]` sorted by frequency (descending)
+## How to Use the Main Function
 
-**Processing Order:**
-1. Tokenization
-2. Lowercase conversion (if enabled)
-3. Punctuation removal (if enabled)
-4. Number removal (if enabled)
-5. Stopword removal (if enabled)
-6. Stemming (if enabled)
-7. Lemmatization (if enabled)
-8. Minimum length filter (if enabled)
-9. Count tokens with Counter
-10. Sort by frequency
+The main function is called `normalize_and_count()` and it has a bunch of options you can turn on/off:
+```python
+normalize_and_count(text,
+                   lowercase=False,
+                   remove_punctuation=False,
+                   remove_numbers=False,
+                   remove_stopwords=False,
+                   use_stemming=False,
+                   use_lemmatization=False,
+                   min_length=0)
+```
 
-**Usage Example:**
+Here's what I used for my final results:
 ```python
 results = normalize_and_count(cleaned_text,
                               lowercase=True,
@@ -132,95 +71,58 @@ results = normalize_and_count(cleaned_text,
                               min_length=2)
 ```
 
-**Sample Output:**
-```
-Total unique tokens (types): 18004
-Total tokens processed: 108638
+### What Each Option Does
 
-TOP 10 MOST COMMON TOKENS:
-whale                    1335
-one                       917
-like                      579
-upon                      565
-ship                      537
-ahab                      495
-man                       483
-sea                       461
-ye                        456
-old                       441
-```
+**Required options:**
+- `lowercase` - makes everything lowercase
+- `use_lemmatization` - converts words to their base form (running → run)
+- `use_stemming` - simpler version of lemmatization (don't use both at once!)
+- `remove_stopwords` - removes common words like "the", "and", "is"
 
-#### Function: `clean_gutenberg_text()`
+**My additional options:**
+- `remove_punctuation` - gets rid of punctuation-only tokens 
+- `remove_numbers` - removes pure number tokens like "123"
+- `min_length` - only keeps tokens that are at least this many characters (I used 2 to filter out single letters)
 
-Removes Project Gutenberg header and footer metadata.
+I added these three extra options because when I first ran the code, I was getting a lot of junk in my results - random punctuation marks, numbers that weren't meaningful, and single letters. These filters cleaned that up.
 
-**Parameters:**
-- `text` (str): Raw text from Project Gutenberg
+## What You Get
 
-**Returns:**
-- `str`: Cleaned text with only novel content
+The notebook outputs:
+- How many unique words there are
+- The top 10 most common words with their counts
+- The 10 least common words  
+- A bunch of plots showing the frequency distribution
 
-**Usage:**
-```python
-cleaned_text = clean_gutenberg_text(raw_text)
-```
+The plots show the same data with different scales (linear, log on x, log on y, log on both). The log-log plot works best because it shows Zipf's law more clearly.
 
-### 1.4 Visualization
-- Creates comparison plots (4 subplots with different scales)
-- Generates final log-log plot for report
-- Demonstrates Zipf's Law
+## Extra Function: Cleaning Gutenberg Files
 
----
+I added a `clean_gutenberg_text()` function that strips out the Project Gutenberg header and footer. This is useful because otherwise you get words like "gutenberg" and "ebook" showing up in your results even though they're not actually part of the book.
 
-## Configuration Used for Final Results
+## Input File Info
 
-The final analysis used these settings:
-```python
-results = normalize_and_count(cleaned_text,
-                              lowercase=True,           # Case-insensitive
-                              remove_punctuation=True,  # Clean tokens
-                              remove_numbers=True,      # Remove numeric noise
-                              remove_stopwords=True,    # Focus on content words
-                              use_stemming=False,       # Not used
-                              use_lemmatization=True,   # Reduce to base forms
-                              min_length=2)             # Remove single chars
-```
+- Format: plain text (.txt file)
+- Needs to be at least 50,000 tokens
+- Should be actual natural language, not already processed
 
-**Why these options:**
-- **Lowercase**: Treats "Whale" and "whale" as the same token
-- **Remove punctuation**: Eliminates noise like standalone commas and periods
-- **Remove numbers**: Filters chapter numbers and page references
-- **Remove stopwords**: Removes high-frequency but low-content words
-- **Lemmatization**: More accurate than stemming (e.g., "better" → "good")
-- **Min length 2**: Removes single-character artifacts
+I used moby-dick.txt from Project Gutenberg which has about 260,000 tokens, so way more than the minimum.
 
-**Results:**
-- Reduced from 259,381 raw tokens to 108,638 normalized tokens
-- 18,004 unique token types
-- Most common: "whale" (1,335 occurrences)
+## Troubleshooting
 
----
+**NLTK errors**: If you get errors about missing NLTK data, run `nltk.download('all')` 
 
-## Additional Notes
+**Can't find the file**: Make sure the filename in the code matches your actual file name exactly
 
-### Method Used
-This implementation uses **Method 2** from the assignment: a function in an interactive notebook where users control preprocessing by modifying function parameters (not command-line arguments).
+**Plots not showing**: They should show automatically in Colab. In regular Jupyter you might need to add `%matplotlib inline` at the top
 
-### Development Approach
-Built incrementally following best practices:
-1. Started with simple tokenization and counting
-2. Added lowercase normalization
-3. Added filtering options (punctuation, numbers)
-4. Added stopword removal
-5. Added stemming/lemmatization options
-6. Added minimum length filter
-7. Tested after each addition
+## What I Used
 
-### Gutenberg Metadata Handling
-The notebook includes a `clean_gutenberg_text()` function to remove Project Gutenberg licensing headers and footers, ensuring analysis focuses only on the novel's actual content.
+- NLTK for all the text processing stuff
+- Matplotlib for making the plots
+- The text file is from Project Gutenberg
+- I wrote all the code myself but used NLTK documentation when I wasn't sure how something worked
 
----
-
-## Files Referenced
-- **Input**: `../Data/moby-dick.txt` - Plain text from Project Gutenberg
-- **Output**: ../Results/token_frequency_plot.png - Token frequency counts and visualization plots
+## Author
+[Your Name]  
+Winter 2026
